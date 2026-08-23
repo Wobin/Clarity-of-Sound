@@ -3,96 +3,120 @@ return {
 		en = "Clarity of Sound",
 	},
 	mod_description = {
-		en = "Silences the world-audio muffle and looping noises that certain abilities and gear add, grouped by class. Each effect has its own toggle; the abilities' own functional sounds and visuals are kept.",
+		en = "Puts the world-audio muffle and looping noises that certain abilities and gear add on their own toggles, grouped by class. Each sound is on by default; turn one off to silence just that noise, keeping the abilities' own functional sounds and visuals.",
 	},
 
-	group_skitarius = {
+	cos_group_skitarius = {
 		en = "Skitarius",
 	},
-	group_zealot = {
+	cos_group_zealot = {
 		en = "Zealot",
 	},
-	group_ogryn = {
+	cos_group_ogryn = {
 		en = "Ogryn",
 	},
-	group_hive_scum = {
+	cos_group_psyker = {
+		en = "Psyker",
+	},
+	cos_group_hive_scum = {
 		en = "Hive Scum",
 	},
 
-	suppress_shield = {
+	sound_shield = {
 		en = "Integrated Refraction Emitter muffle",
 	},
-	suppress_shield_tooltip = {
-		en = "Removes the world-audio muffle applied while the bubble shield is active.",
+	sound_shield_tooltip = {
+		en = "The world-audio muffle applied while the bubble shield is active. Turn off to silence it.",
 	},
 
-	suppress_acd = {
+	sound_acd = {
 		en = "Advanced Combat Doctrine noise",
 	},
-	suppress_acd_tooltip = {
-		en = "Removes the looping hum and the world-audio duck applied while Advanced Combat Doctrine is active.",
+	sound_acd_tooltip = {
+		en = "The looping hum and world-audio duck applied while Advanced Combat Doctrine is active. Turn off to silence them.",
 	},
 
-	suppress_transonic_blade = {
+	sound_acd_target = {
+		en = "Advanced Combat Doctrine target lock",
+	},
+	sound_acd_target_tooltip = {
+		en = "The mechanical whirr played each time Advanced Combat Doctrine locks onto a new target. Turn off to silence it.",
+	},
+
+	sound_transonic_blade = {
 		en = "Transonic Blade hum",
 	},
-	suppress_transonic_blade_tooltip = {
-		en = "Removes the looping idle hum played while a Transonic Sword or Transonic Knife is wielded. Covers other players' blades too.",
+	sound_transonic_blade_tooltip = {
+		en = "The looping idle hum played while a Transonic Sword or Transonic Knife is wielded, yours and other players'. Turn off to silence it.",
 	},
 
-	suppress_arc_maul = {
+	sound_arc_maul = {
 		en = "Arc Maul hum",
 	},
-	suppress_arc_maul_tooltip = {
-		en = "Removes the Arc Maul's electrical hum: both the passive hum played while it is wielded and the louder hum while its special is active. Covers other players' Arc Mauls too.",
+	sound_arc_maul_tooltip = {
+		en = "The Arc Maul's electrical hum: both the passive hum while wielded and the louder hum while its special is active, yours and other players'. Turn off to silence them.",
 	},
 
-	suppress_galvanic_rifle = {
+	sound_galvanic_rifle = {
 		en = "Galvanic Rifle hum",
 	},
-	suppress_galvanic_rifle_tooltip = {
-		en = "Removes the looping cylinder idle hum played while a Galvanic Rifle is wielded. Covers other players' rifles too.",
+	sound_galvanic_rifle_tooltip = {
+		en = "The looping cylinder idle hum played while a Galvanic Rifle is wielded, yours and other players'. Turn off to silence it.",
 	},
 
-	suppress_chordclaw = {
+	sound_chordclaw = {
 		en = "Chordclaw ready loop",
 	},
-	suppress_chordclaw_tooltip = {
-		en = "Removes the looping charge sound played while holding the Chordclaw's charged lunge ready.",
+	sound_chordclaw_tooltip = {
+		en = "The looping charge sound played while holding the Chordclaw's charged lunge ready. Turn off to silence it.",
 	},
 
-	suppress_servo_skull_hum = {
+	sound_servo_skull_hum = {
 		en = "Servo-skull hover hum",
 	},
-	suppress_servo_skull_hum_tooltip = {
-		en = "Removes the continuous hover hum of the deployed servo-skull companion, for the whole time it is out. Covers other players' skulls too. Separate from the aim loop below.",
+	sound_servo_skull_hum_tooltip = {
+		en = "The continuous hover hum of the deployed servo-skull companion, for the whole time it is out, yours and other players'. Turn off to silence it. Separate from the aim loop below.",
 	},
 
-	suppress_skull_aim = {
+	sound_skull_aim = {
 		en = "Servo-skull aim loop",
 	},
-	suppress_skull_aim_tooltip = {
-		en = "Removes the looping sound played while aiming the servo-skull order.",
+	sound_skull_aim_tooltip = {
+		en = "The looping sound played while aiming the servo-skull order. Turn off to silence it.",
 	},
 
-	suppress_thunder_hammer = {
+	sound_thunder_hammer = {
 		en = "Thunder Hammer hum",
 	},
-	suppress_thunder_hammer_tooltip = {
-		en = "Removes the looping powered hum played while a Thunder Hammer's special is active (yours and other players').",
+	sound_thunder_hammer_tooltip = {
+		en = "The looping powered hum played while a Thunder Hammer's special is active, yours and other players'. Turn off to silence it.",
 	},
 
-	suppress_barrage = {
+	sound_barrage = {
 		en = "Point Blank Barrage loop",
 	},
-	suppress_barrage_tooltip = {
-		en = "Removes the looping firing-frenzy sound played while the Ogryn's Point Blank Barrage is active.",
+	sound_barrage_tooltip = {
+		en = "The looping firing-frenzy sound played while the Ogryn's Point Blank Barrage is active. Turn off to silence it.",
 	},
 
-	suppress_rampage = {
+	sound_scriers_gaze = {
+		en = "Scrier's Gaze muffle",
+	},
+	sound_scriers_gaze_tooltip = {
+		en = "The world-audio muffle applied to the player while the Psyker's Scrier's Gaze is active. Turn off to silence it.",
+	},
+
+	sound_scriers_hum = {
+		en = "Scrier's Gaze hum",
+	},
+	sound_scriers_hum_tooltip = {
+		en = "The looping hum played while the Psyker's Scrier's Gaze is active, and its lingering post-stance buff. Covers other players too. Turn off to silence it.",
+	},
+
+	sound_rampage = {
 		en = "Rampage roar",
 	},
-	suppress_rampage_tooltip = {
-		en = "Removes the looping roar played while the Hive Scum's Rampage (Punk Rage) ability is active.",
+	sound_rampage_tooltip = {
+		en = "The looping roar played while the Hive Scum's Rampage (Punk Rage) ability is active. Turn off to silence it.",
 	},
 }
