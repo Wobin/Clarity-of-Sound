@@ -85,6 +85,13 @@ return {
 		en = "The looping sound played while aiming the servo-skull order. Turn off to silence it.",
 	},
 
+	sound_servo_skull_fire = {
+		en = "Servo-skull weapon fire",
+	},
+	sound_servo_skull_fire_tooltip = {
+		en = "The deployed servo-skull's lasgun charge-up and shot each time it fires at a target. Covers other players' skulls too. Turn off to silence it.",
+	},
+
 	sound_thunder_hammer = {
 		en = "Thunder Hammer hum",
 	},

@@ -17,8 +17,9 @@ return {
 					{ setting_id = "sound_arc_maul",        type = "checkbox", default_value = true, title = "sound_arc_maul",        tooltip = "sound_arc_maul_tooltip" },
 					{ setting_id = "sound_galvanic_rifle",  type = "checkbox", default_value = true, title = "sound_galvanic_rifle",  tooltip = "sound_galvanic_rifle_tooltip" },
 					{ setting_id = "sound_chordclaw",       type = "checkbox", default_value = true, title = "sound_chordclaw",       tooltip = "sound_chordclaw_tooltip" },
-					{ setting_id = "sound_servo_skull_hum", type = "checkbox", default_value = true, title = "sound_servo_skull_hum", tooltip = "sound_servo_skull_hum_tooltip" },
-					{ setting_id = "sound_skull_aim",       type = "checkbox", default_value = true, title = "sound_skull_aim",       tooltip = "sound_skull_aim_tooltip" },
+					{ setting_id = "sound_servo_skull_hum",  type = "checkbox", default_value = true, title = "sound_servo_skull_hum",  tooltip = "sound_servo_skull_hum_tooltip" },
+					{ setting_id = "sound_skull_aim",        type = "checkbox", default_value = true, title = "sound_skull_aim",        tooltip = "sound_skull_aim_tooltip" },
+					{ setting_id = "sound_servo_skull_fire", type = "checkbox", default_value = true, title = "sound_servo_skull_fire", tooltip = "sound_servo_skull_fire_tooltip" },
 				},
 			},
 			{

@@ -1,7 +1,7 @@
 {
 	"name": "Clarity of Sound",
 	"description": "Puts the world-audio muffle and looping noises that certain abilities and gear add on their own toggles, grouped by class. Each sound is on by default; turn one off to silence just that noise, keeping the abilities' own functional sounds and visuals.",
-	"version": "1.5.0",
+	"version": "1.5.1",
 	"author": "Wobin",
 	"homepage": "https://www.nexusmods.com/warhammer40kdarktide/mods/944",
 	"source": "https://github.com/Wobin/Clarity-of-Sound",

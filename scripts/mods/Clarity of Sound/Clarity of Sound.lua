@@ -1,7 +1,7 @@
 --[[
 	Name: Clarity of Sound
 	Author: Wobin
-	Date: 20/08/2026
+	Date: 17/12/2026
 ]]--
 
 local mod = get_mod("Clarity of Sound")
@@ -32,6 +32,11 @@ local SCRIER_HUM_2ND_EVENT = "wwise/events/player/play_ability_gunslinger_second
 local SKULL_HUM_EVENT      = "wwise/events/player/play_cryptic_servitor_loop"
 local SKULL_HUM_HUSK_EVENT = "wwise/events/player/play_cryptic_servitor_loop_husk"
 
+local SKULL_CHARGE_EVENT      = "wwise/events/weapon/play_servoskull_weapon_lasgun_charge"
+local SKULL_CHARGE_HUSK_EVENT = "wwise/events/weapon/play_servoskull_weapon_lasgun_charge_husk"
+local SKULL_FIRE_EVENT        = "wwise/events/weapon/play_servoskull_weapon_lasgun_fire"
+local SKULL_FIRE_HUSK_EVENT   = "wwise/events/weapon/play_servoskull_weapon_lasgun_fire_husk"
+
 local ARC_MAUL_IDLE_EVENT         = "wwise/events/weapon/play_arc_maul_idle_loop"
 local ARC_MAUL_IDLE_HUSK_EVENT    = "wwise/events/weapon/play_arc_maul_idle_loop_husk"
 local ARC_MAUL_SPECIAL_EVENT      = "wwise/events/weapon/play_arc_maul_1h_special_loop"
@@ -49,6 +54,7 @@ local sound_galvanic_rifle  = true
 local sound_chordclaw       = true
 local sound_servo_skull_hum = true
 local sound_skull_aim       = true
+local sound_servo_skull_fire = true
 local sound_thunder_hammer  = true
 local sound_barrage         = true
 local sound_scriers_gaze    = true
@@ -65,6 +71,7 @@ local function refresh_settings()
 	sound_chordclaw       = mod:get("sound_chordclaw")
 	sound_servo_skull_hum = mod:get("sound_servo_skull_hum")
 	sound_skull_aim       = mod:get("sound_skull_aim")
+	sound_servo_skull_fire = mod:get("sound_servo_skull_fire")
 	sound_thunder_hammer  = mod:get("sound_thunder_hammer")
 	sound_barrage         = mod:get("sound_barrage")
 	sound_scriers_gaze    = mod:get("sound_scriers_gaze")
@@ -90,6 +97,16 @@ mod:hook(Wwise, "set_state", function(func, group, state, ...)
 	return func(group, state, ...)
 end)
 
+local function start_silenced(func, wwise_world, event_name, ...)
+	local playing_id = func(wwise_world, event_name, ...)
+
+	if playing_id then
+		WwiseWorld.stop_event(wwise_world, playing_id)
+	end
+
+	return playing_id
+end
+
 mod:hook(WwiseWorld, "trigger_resource_event", function(func, wwise_world, event_name, ...)
 	if not sound_acd and event_name == ACD_LOOP_EVENT then
 		return
@@ -103,9 +120,14 @@ mod:hook(WwiseWorld, "trigger_resource_event", function(func, wwise_world, event
 		return
 	end
 
-	if not sound_arc_maul and (event_name == ARC_MAUL_IDLE_EVENT or event_name == ARC_MAUL_IDLE_HUSK_EVENT
-		or event_name == ARC_MAUL_SPECIAL_EVENT or event_name == ARC_MAUL_SPECIAL_HUSK_EVENT) then
-		return
+	if not sound_arc_maul then
+		if event_name == ARC_MAUL_IDLE_EVENT or event_name == ARC_MAUL_IDLE_HUSK_EVENT then
+			return
+		end
+
+		if event_name == ARC_MAUL_SPECIAL_EVENT or event_name == ARC_MAUL_SPECIAL_HUSK_EVENT then
+			return start_silenced(func, wwise_world, event_name, ...)
+		end
 	end
 
 	if not sound_galvanic_rifle and (event_name == GALVANIC_IDLE_EVENT or event_name == GALVANIC_IDLE_HUSK_EVENT) then
@@ -116,8 +138,13 @@ mod:hook(WwiseWorld, "trigger_resource_event", function(func, wwise_world, event
 		return
 	end
 
-	if not sound_thunder_hammer and (event_name == HAMMER_LOOP_EVENT or event_name == HAMMER_HUSK_LOOP_EVENT) then
+	if not sound_servo_skull_fire and (event_name == SKULL_FIRE_EVENT or event_name == SKULL_FIRE_HUSK_EVENT
+		or event_name == SKULL_CHARGE_EVENT or event_name == SKULL_CHARGE_HUSK_EVENT) then
 		return
+	end
+
+	if not sound_thunder_hammer and (event_name == HAMMER_LOOP_EVENT or event_name == HAMMER_HUSK_LOOP_EVENT) then
+		return start_silenced(func, wwise_world, event_name, ...)
 	end
 
 	if not sound_barrage and event_name == BARRAGE_LOOP_EVENT then
